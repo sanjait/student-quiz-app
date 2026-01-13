@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Quiz</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #1a1a2e;
+    }
+
+    #root {
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel" data-type="module">
+    const { useState, useEffect, useMemo } = React;
+
+    // Question data embedded directly
+    const questionData = {
+  "banks": [
+    {
+      "id": "customer-personas",
+      "title": "Are You My Customer",
+      "reference": "Jabian Journal Article",
+      "learningObjectives": [
+        {
+          "id": "lo-customer-1",
+          "description": "Understand data-supported vs assumption-based customer insights"
+        },
+        {
+          "id": "lo-customer-2",
+          "description": "Apply systematic persona development process"
+        },
+        {
+          "id": "lo-customer-3",
+          "description": "Evaluate attribute effectiveness for customer segmentation"
+        }
+      ],
+      "questions": [
+        {
+          "id": "cust-1",
+          "text": "A retail company launches a premium concierge service based on the assumption that all customers want personalized assistance, but adoption rates are extremely low. What does this scenario illustrate?",
+          "options": [
+            "The company successfully identified an emerging market trend that customers will eventually appreciate",
+            "The company built a CX initiative on unvalidated assumptions about what customers actually value",
+            "The service failed because employees lacked adequate training in customer relationship management",
+            "Premium services always fail in retail environments regardless of customer research or validation"
+          ],
+          "correctIndex": 1,
+          "explanation": "This scenario demonstrates the risk of implementing customer experience initiatives based on unvalidated assumptions. The company assumed all customers wanted personalized assistance without testing whether this matched actual customer needs and preferences. Low adoption reveals the disconnect between organizational assumptions and validated customer insights.",
+          "learningObjectiveId": "lo-customer-1"
+        },
+        {
+          "id": "cust-2",
+          "text": "What distinguishes data-supported customer assumptions from those based on organizational beliefs?",
+          "options": [
+            "Data-supported assumptions cost more to develop",
+            "Organizational beliefs come from executives only",
+            "Data-supported assumptions require more employees",
+            "Data-supported assumptions are validated externally"
+          ],
+          "correctIndex": 3,
+          "explanation": "Data-supported assumptions are validated through external evidence—actual customer behavior, feedback, or research—rather than internal organizational beliefs about what customers want. This external validation distinguishes evidence-based understanding from assumptions that reflect what the organization thinks or hopes is true about customers.",
+          "learningObjectiveId": "lo-customer-1"
+        },
+        {
+          "id": "cust-3",
+          "text": "What is the first step in systematic customer persona development?",
+          "options": [
+            "Gathering potential attributes that might differentiate customer types based on demographics, behaviors, and attitudes",
+            "Implementing customer experience changes based on obvious differences noticed during initial customer observations",
+            "Stress-testing existing personas to eliminate attributes that fail to create meaningful distinctions between segments",
+            "Creating detailed customer journey maps documenting every touchpoint and interaction across all channels"
+          ],
+          "correctIndex": 0,
+          "explanation": "Systematic persona development begins with gathering potential attributes—demographic, behavioral, and attitudinal characteristics that might differentiate customer types. This brainstorming phase generates candidate attributes before stress-testing determines which ones actually create meaningful distinctions between customer groups.",
+          "learningObjectiveId": "lo-customer-2"
+        },
+        {
+          "id": "cust-4",
+          "text": "What role does stress-testing play in persona development?",
+          "options": [
+            "Stress-testing measures how customers react under high-pressure purchasing situations and time constraints",
+            "Stress-testing evaluates employee performance when dealing with difficult or demanding customer interactions",
+            "Stress-testing validates whether proposed attributes actually differentiate between distinct customer groups",
+            "Stress-testing determines the maximum number of customer personas a company can effectively manage at once"
+          ],
+          "correctIndex": 2,
+          "explanation": "Stress-testing is the iterative process of evaluating whether proposed attributes truly differentiate customer groups. It validates that the attributes don't just describe surface characteristics but actually reveal meaningful distinctions between how different customer types behave, think, or interact with the business.",
+          "learningObjectiveId": "lo-customer-2"
+        },
+        {
+          "id": "cust-5",
+          "text": "What makes a customer attribute effective for differentiation?",
+          "options": [
+            "The attribute is easy to measure and track",
+            "The attribute is commonly used by competitors",
+            "The attribute describes all customers the same way",
+            "The attribute reveals distinct customer patterns"
+          ],
+          "correctIndex": 3,
+          "explanation": "Effective attributes reveal distinct patterns across customer groups rather than describing most customers similarly. An attribute that shows everyone behaving the same way provides no differentiation value. Strong attributes expose meaningful differences in how customer segments think, behave, or interact with the business.",
+          "learningObjectiveId": "lo-customer-3"
+        },
+        {
+          "id": "cust-6",
+          "text": "What distinguishes behavioral attributes that effectively differentiate customers from those that don't?",
+          "options": [
+            "Effective attributes show different groups behaving differently in similar situations while ineffective ones describe universal behaviors",
+            "Effective attributes focus on purchase frequency and transaction amounts while ineffective ones consider attitudes and preferences",
+            "Effective attributes can be measured through surveys and questionnaires while ineffective ones require observational research",
+            "Effective attributes align with existing business models while ineffective ones would require significant operational changes"
+          ],
+          "correctIndex": 0,
+          "explanation": "Behavioral attributes are effective when they reveal distinct patterns—showing how different customer groups behave differently in comparable situations. Attributes describing universal behaviors (things everyone does) provide no differentiation value. The goal is identifying behaviors that meaningfully separate one customer type from another.",
+          "learningObjectiveId": "lo-customer-3"
+        },
+        {
+          "id": "cust-7",
+          "text": "A retailer proposes \"enjoys saving money\" as a customer attribute. Why would this likely fail as a differentiator?",
+          "options": [
+            "Saving money requires complex financial literacy that most retail customers lack in shopping contexts",
+            "Nearly all customers value saving money, so this attribute doesn't distinguish between customer types",
+            "Price sensitivity data is too difficult and expensive for retailers to collect from customer groups",
+            "Discount preferences change seasonally, making this attribute unstable for long-term segmentation"
+          ],
+          "correctIndex": 1,
+          "explanation": "\"Enjoys saving money\" fails as a differentiator because it describes nearly all customers—it's a universal behavior that doesn't distinguish between customer types. Effective attributes must reveal meaningful differences, not characteristics shared by the entire customer base. A better attribute might be \"willingness to pay premium for convenience\" which would actually separate customer groups.",
+          "learningObjectiveId": "lo-customer-3"
+        },
+        {
+          "id": "cust-8",
+          "text": "How do attribute spectrums function in customer segmentation?",
+          "options": [
+            "Spectrums create binary yes/no classifications",
+            "Spectrums establish ranges from one extreme to another",
+            "Spectrums measure only demographic characteristics",
+            "Spectrums require exactly three customer categories"
+          ],
+          "correctIndex": 1,
+          "explanation": "Attribute spectrums create ranges from one extreme to another, allowing customers to be positioned along a continuum rather than in rigid categories. For example, a price-sensitivity spectrum might range from \"highly price-sensitive\" to \"price-insensitive,\" with customers positioned at various points based on their actual behavior and characteristics.",
+          "learningObjectiveId": "lo-customer-3"
+        },
+        {
+          "id": "cust-9",
+          "text": "A customer consistently purchases premium products, rarely uses coupons, and doesn't wait for sales. Where should this customer be positioned on a price-sensitivity spectrum?",
+          "options": [
+            "Highly price-sensitive end, because all customers care about getting good value for their purchases",
+            "Middle of the spectrum, since everyone balances quality and price considerations in purchasing decisions",
+            "Cannot be determined without conducting additional customer surveys and structured interview research",
+            "Low price-sensitivity end, as behavior demonstrates willingness to pay premium without seeking discounts"
+          ],
+          "correctIndex": 3,
+          "explanation": "This customer's observed behaviors—purchasing premium products, avoiding coupons, not waiting for sales—indicate low price sensitivity. Spectrum placement should be based on actual behavioral data rather than assumptions. The pattern demonstrates this customer prioritizes other factors over price, placing them at the low-sensitivity end of the spectrum.",
+          "learningObjectiveId": "lo-customer-3"
+        },
+        {
+          "id": "cust-10",
+          "text": "A validated persona shows one segment values speed over personal interaction while another values relationship-building. How should the company respond?",
+          "options": [
+            "Design differentiated experiences for each segment",
+            "Choose one approach and apply it to all customers",
+            "Eliminate the segment that's harder to serve",
+            "Redesign personas until both segments want the same thing"
+          ],
+          "correctIndex": 0,
+          "explanation": "When validated personas reveal distinct needs and preferences, the appropriate response is designing differentiated experiences that address each segment's specific requirements. One segment might receive streamlined self-service options emphasizing speed, while the other receives relationship-focused service with personal interaction. Validated personas inform targeted CX strategies rather than one-size-fits-all approaches.",
+          "learningObjectiveId": "lo-customer-2"
+        },
+        {
+          "id": "cust-11",
+          "text": "Which persona attribute would most directly inform decisions about customer service channel design?",
+          "options": [
+            "The customer's demographic age range and geographic location within the primary service territory",
+            "The customer's annual household income level and total lifetime value to the company over time",
+            "The customer's preferred communication methods and comfort level with different technology platforms",
+            "The customer's job title, educational background, and professional industry or sector affiliation"
+          ],
+          "correctIndex": 2,
+          "explanation": "Communication preferences and technology comfort directly inform which service channels to offer and prioritize—whether customers prefer phone, email, chat, self-service portals, or mobile apps. This behavioral attribute has clear implications for channel strategy, while demographic information like age or income provides less actionable guidance for specific channel decisions.",
+          "learningObjectiveId": "lo-customer-2"
+        },
+        {
+          "id": "cust-12",
+          "text": "What is a customer persona?",
+          "options": [
+            "A brief demographic summary listing only age, gender, income, and geographic location that sales teams use for targeting decisions and lead qualification processes",
+            "A detailed representation of a key customer type including demographics, behaviors, needs, and motivations that informs customer experience strategy and design",
+            "A legal document that customers sign acknowledging their consent to participate in market research studies and agreeing to share personal information with the company",
+            "A fictional character created by marketing agencies for advertising campaigns that has no connection to actual customer data or real behavioral patterns"
+          ],
+          "correctIndex": 1,
+          "explanation": "A customer persona is a detailed representation of a key customer type that goes beyond simple demographics to include behaviors, needs, motivations, and goals. These representations are grounded in validated customer data and research, providing actionable insights that inform customer experience strategy, product development, and service design decisions.",
+          "learningObjectiveId": "lo-customer-2"
+        },
+        {
+          "id": "cust-13",
+          "text": "In customer segmentation, what is an attribute?",
+          "options": [
+            "A marketing campaign targeted at specific customers",
+            "A personality trait that all employees should develop",
+            "A reward given to loyal customers for repeat purchases",
+            "A characteristic used to differentiate customer types"
+          ],
+          "correctIndex": 3,
+          "explanation": "An attribute is a characteristic or dimension—demographic, behavioral, or attitudinal—used to differentiate between customer types. Attributes might include price sensitivity, service preferences, purchase frequency, or technology adoption. Effective attributes reveal meaningful distinctions between customer groups rather than describing characteristics shared by all customers.",
+          "learningObjectiveId": "lo-customer-3"
+        },
+        {
+          "id": "cust-14",
+          "text": "What does stress-testing mean in the context of customer persona development?",
+          "options": [
+            "The iterative process of evaluating and refining attributes to ensure they truly differentiate customer groups",
+            "Testing how customers react to high-pressure sales tactics and aggressive marketing campaign strategies",
+            "Measuring customer satisfaction scores during peak demand periods and high-volume transaction times",
+            "Evaluating whether customer service representatives can handle difficult complaints under time pressure"
+          ],
+          "correctIndex": 0,
+          "explanation": "Stress-testing in persona development is the iterative evaluation and refinement process that validates whether proposed attributes actually differentiate customer groups. It tests whether attributes create meaningful distinctions or merely describe surface characteristics that don't reveal different customer types. This validation ensures personas are built on attributes that truly matter.",
+          "learningObjectiveId": "lo-customer-2"
+        },
+        {
+          "id": "cust-15",
+          "text": "A company's leadership team describes their target customer in detailed terms but cannot cite specific research or data supporting these characterizations. What does this suggest?",
+          "options": [
+            "The leadership has exceptional intuition from years of experience making formal research unnecessary for accurate assumptions",
+            "The company protects proprietary research from competitors by not revealing data sources as a standard business practice",
+            "The customer understanding likely relies on organizational assumptions rather than validated insights creating initiative risk",
+            "The company uses advanced methods beyond traditional research that don't require documentation of customer insights"
+          ],
+          "correctIndex": 2,
+          "explanation": "The inability to cite specific research or data supporting detailed customer characterizations is a warning sign that understanding is based on internal assumptions rather than validated external insights. While experience provides value, assumptions—even from experienced leaders—must be validated through customer research to ensure CX initiatives address actual customer needs rather than organizational beliefs about those needs.",
+          "learningObjectiveId": "lo-customer-1"
+        }
+      ]
+    },
+    {
+      "id": "lean-startups",
+      "title": "Lean Start-ups",
+      "reference": "Steve Blank Article",
+      "learningObjectives": [
+        {
+          "id": "lo-lean-1",
+          "description": "Compare traditional and lean startup approaches"
+        },
+        {
+          "id": "lo-lean-2",
+          "description": "Apply lean startup principles and methodology"
+        },
+        {
+          "id": "lo-lean-3",
+          "description": "Understand hypothesis testing and pivoting"
+        }
+      ],
+      "questions": [
+        {
+          "id": "lean-1",
+          "text": "How does planning differ between traditional startups and lean startups?",
+          "options": [
+            "Traditional startups avoid planning entirely while lean startups create comprehensive five-year projections",
+            "Traditional startups focus on team building while lean startups prioritize investor presentations first",
+            "Traditional startups hire consultants for planning while lean startups rely solely on founder intuition",
+            "Traditional startups create detailed business plans while lean startups develop testable hypotheses"
+          ],
+          "correctIndex": 3,
+          "explanation": "Traditional startups invest heavily in creating detailed business plans projecting years into the future before launching. Lean startups instead articulate business model assumptions as testable hypotheses that can be quickly validated or invalidated through experimentation. This shift from planning to hypothesis testing enables faster learning with less upfront investment.",
+          "learningObjectiveId": "lo-lean-1"
+        },
+        {
+          "id": "lean-2",
+          "text": "What distinguishes customer engagement approaches between traditional and lean startups?",
+          "options": [
+            "Traditional startups develop in stealth mode without customer input while lean startups engage customers early and continuously to gather feedback and validate assumptions",
+            "Traditional startups conduct extensive focus groups and surveys before launch while lean startups avoid all customer research and rely entirely on founder vision and expertise",
+            "Traditional startups hire large sales teams immediately while lean startups wait until the product is completely finished before any customer contact or interaction",
+            "Traditional startups target only enterprise customers initially while lean startups focus exclusively on individual consumers to minimize complexity and sales cycles"
+          ],
+          "correctIndex": 0,
+          "explanation": "Traditional startups often operate in stealth mode, developing offerings in secret without customer feedback to protect competitive advantage. Lean startups do the opposite—engaging customers from day one to test hypotheses, gather feedback, and validate assumptions before major investment. This continuous customer engagement is central to reducing the risk of building something nobody wants.",
+          "learningObjectiveId": "lo-lean-1"
+        },
+        {
+          "id": "lean-3",
+          "text": "How do product development approaches differ between traditional and lean methodologies?",
+          "options": [
+            "Traditional approaches launch complete products upfront",
+            "Traditional approaches use only offshore development teams",
+            "Traditional approaches build complete products before launch",
+            "Traditional approaches avoid any product testing phases"
+          ],
+          "correctIndex": 2,
+          "explanation": "Traditional product development builds complete, fully-featured products before launch, attempting to perfect everything upfront. Lean startups build minimum viable products (MVPs)—the simplest version that allows learning—then iterate based on customer feedback. This iterative approach reduces waste and enables faster learning about what customers actually value.",
+          "learningObjectiveId": "lo-lean-1"
+        },
+        {
+          "id": "lean-4",
+          "text": "What are the three key principles of lean startup methodology?",
+          "options": [
+            "Hire slowly, fire quickly, and maintain profitability from day one of business operations",
+            "Experimentation over planning, customer feedback over intuition, and iterative design over traditional development",
+            "Raise maximum funding, spend aggressively, and dominate market share before considering profits",
+            "Patent everything, maintain secrecy, and build complete products before any market testing occurs"
+          ],
+          "correctIndex": 1,
+          "explanation": "The lean startup methodology rests on three principles: favoring experimentation over elaborate planning, customer feedback over founder intuition, and iterative design over traditional big-bang development. These principles work together to reduce the risk of startup failure by ensuring entrepreneurs test their assumptions with real customers before committing major resources.",
+          "learningObjectiveId": "lo-lean-2"
+        },
+        {
+          "id": "lean-5",
+          "text": "How does experimentation over planning reduce startup risk?",
+          "options": [
+            "Experimentation tests critical assumptions before major resource investment, revealing flawed ideas early when pivoting is still feasible",
+            "Experimentation impresses investors more than business plans, making fundraising easier and accelerating company growth timelines",
+            "Experimentation eliminates the need for any strategic thinking, allowing founders to make decisions randomly without consequences",
+            "Experimentation creates more comprehensive documentation than planning, providing better legal protection for intellectual property"
+          ],
+          "correctIndex": 0,
+          "explanation": "Experimentation over planning reduces risk by testing the riskiest assumptions before significant resource commitment. Rather than spending months perfecting a plan based on untested assumptions, entrepreneurs quickly test whether customers actually have the problem and want the proposed solution. This early validation prevents costly investments in building products nobody wants.",
+          "learningObjectiveId": "lo-lean-2"
+        },
+        {
+          "id": "lean-6",
+          "text": "What distinguishes searching for a business model from executing one?",
+          "options": [
+            "Searching requires venture funding while executing uses bootstrapping",
+            "Searching involves hiring while executing focuses on firing",
+            "Searching targets consumers while executing targets enterprises",
+            "Searching tests hypotheses while executing optimizes known processes"
+          ],
+          "correctIndex": 3,
+          "explanation": "Searching for a business model involves testing hypotheses and learning what works through experimentation under conditions of extreme uncertainty. Executing a business model means optimizing known, repeatable processes to scale an already-validated model. Startups primarily search, while established companies primarily execute—though companies may shift between modes when entering new markets.",
+          "learningObjectiveId": "lo-lean-2"
+        },
+        {
+          "id": "lean-7",
+          "text": "A software company with 10,000 customers and predictable revenue is exploring an entirely new market with different customer needs. What mode should guide this initiative?",
+          "options": [
+            "Execution mode, because the company has proven its ability to build software and should apply those same successful processes to the new market without modification",
+            "Execution mode, because established companies always execute regardless of circumstances, and using startup methods would signal weakness to investors and employees",
+            "Search mode, because entering a new market with different customers means testing new business model hypotheses despite the company's established success elsewhere",
+            "Neither mode applies, because this situation requires a hybrid approach that combines elements of both search and execution in equal proportions throughout the initiative"
+          ],
+          "correctIndex": 2,
+          "explanation": "Even established companies must shift to search mode when entering new markets with different customer needs. The existing business model was validated for current customers—the new market requires testing new hypotheses about different customer problems, solutions, and value propositions. Company size doesn't eliminate uncertainty; it's the situation that determines whether search or execution is appropriate.",
+          "learningObjectiveId": "lo-lean-2"
+        },
+        {
+          "id": "lean-8",
+          "text": "What is the first step in the lean startup hypothesis testing process?",
+          "options": [
+            "Building a fully functional prototype to demonstrate technical feasibility to potential investors and partners",
+            "Articulating specific assumptions about the business model that need validation through customer interaction",
+            "Hiring a complete team including engineers, designers, and marketers to execute the business vision rapidly",
+            "Conducting comprehensive competitive analysis and market research to understand the existing industry landscape"
+          ],
+          "correctIndex": 1,
+          "explanation": "Hypothesis testing begins with articulating the specific assumptions underlying your business model—about customer problems, proposed solutions, pricing, channels, and other elements. Making these assumptions explicit turns them into testable hypotheses. Only after articulating what you're assuming can you design experiments to validate or invalidate those assumptions with real customers.",
+          "learningObjectiveId": "lo-lean-3"
+        },
+        {
+          "id": "lean-9",
+          "text": "After testing with 50 potential customers, a startup learns nobody will pay for their proposed solution. What should they do?",
+          "options": [
+            "Pivot to test a different hypothesis about the business model",
+            "Persevere because 50 customers is too small a sample size",
+            "Shut down immediately since any negative feedback means failure",
+            "Ignore the results and launch anyway to prove customers wrong"
+          ],
+          "correctIndex": 0,
+          "explanation": "When experiments reveal that a core hypothesis is invalid—in this case, that customers will pay for the solution—the appropriate response is a pivot: a structured course correction to test a new hypothesis. This might mean solving a different customer problem, targeting different customers, or changing the solution. Validated learning means acting on what experiments reveal rather than persevering with invalidated assumptions.",
+          "learningObjectiveId": "lo-lean-3"
+        },
+        {
+          "id": "lean-10",
+          "text": "How do faster learning cycles increase entrepreneurial productivity?",
+          "options": [
+            "Faster cycles allow entrepreneurs to work longer hours and accomplish more tasks within compressed timeframes",
+            "Faster cycles create more impressive presentations for investors, leading to larger funding rounds and valuations",
+            "Faster cycles enable more competitive job offers, helping startups attract top talent away from established firms",
+            "Faster cycles let entrepreneurs test more hypotheses in less time, reaching viable business models more efficiently"
+          ],
+          "correctIndex": 3,
+          "explanation": "Faster learning cycles increase productivity by enabling entrepreneurs to test more business model hypotheses in the same timeframe. Instead of spending months building then learning one idea failed, lean methods allow testing multiple approaches quickly. This accelerated learning helps entrepreneurs reach viable business models faster, reducing time and money wasted on approaches that don't work.",
+          "learningObjectiveId": "lo-lean-2"
+        },
+        {
+          "id": "lean-11",
+          "text": "A traditional manufacturing company wants to develop a new product line for an unfamiliar customer segment. Would lean startup principles apply here?",
+          "options": [
+            "No, because lean methodology was designed exclusively for software companies and cannot be adapted to physical product development or manufacturing contexts where prototyping is expensive",
+            "No, because established companies should never adopt startup methods, which would undermine their credibility and confuse employees accustomed to traditional planning processes",
+            "Yes, because the company faces uncertainty about customer needs in the new segment and would benefit from hypothesis testing before major production investment",
+            "No, because manufacturing timelines are too long for iterative development, requiring complete product specifications and tooling before any customer interaction occurs"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lean principles apply whenever organizations face uncertainty about customer needs and business models—regardless of industry or company stage. This manufacturing company entering an unfamiliar segment should test hypotheses about customer problems and solutions before investing in production tooling. While implementation details differ across contexts, the core principles of hypothesis testing and validated learning reduce risk across sectors.",
+          "learningObjectiveId": "lo-lean-2"
+        },
+        {
+          "id": "lean-12",
+          "text": "What is a minimum viable product (MVP)?",
+          "options": [
+            "A product with minimum features to satisfy investors",
+            "The simplest version enabling maximum validated learning",
+            "A prototype used only for internal testing purposes",
+            "The least expensive product version possible to build"
+          ],
+          "correctIndex": 1,
+          "explanation": "A minimum viable product (MVP) is the simplest version of a product that allows entrepreneurs to collect maximum validated learning about customers with the least effort. It's not about building cheap or incomplete products—it's about learning. The MVP includes only features necessary to test the most critical hypotheses about whether customers have the problem and want the proposed solution.",
+          "learningObjectiveId": "lo-lean-3"
+        },
+        {
+          "id": "lean-13",
+          "text": "In lean startup methodology, what is a pivot?",
+          "options": [
+            "A structured course correction designed to test a new hypothesis about the business model elements",
+            "Any change made to the product regardless of whether it's based on customer learning or feedback",
+            "A complete abandonment of the business that occurs when the startup runs out of funding or resources",
+            "A minor adjustment to marketing messages or pricing without changing the core product or target market"
+          ],
+          "correctIndex": 0,
+          "explanation": "A pivot is a structured course correction designed to test a new hypothesis about the business model when current hypotheses prove invalid. It's not random change or abandonment—it's a strategic shift based on validated learning. Pivots might involve targeting different customers, solving different problems, or changing the solution while applying lessons learned from previous experiments.",
+          "learningObjectiveId": "lo-lean-3"
+        },
+        {
+          "id": "lean-14",
+          "text": "What does customer development mean in lean startup methodology?",
+          "options": [
+            "Training customers to use your product more effectively through tutorials and support documentation",
+            "Growing your customer base through aggressive marketing campaigns and sales team expansion efforts",
+            "Developing products based on internal vision without gathering external feedback or market validation",
+            "Getting outside the building to test business model hypotheses through direct customer interaction"
+          ],
+          "correctIndex": 3,
+          "explanation": "Customer development is the process of getting out of the building to test hypotheses through direct customer interaction. Rather than staying inside developing products based on assumptions, entrepreneurs engage potential customers to learn whether the assumed problem exists, whether the proposed solution addresses it, and whether customers will pay. This direct engagement generates validated learning that guides product development.",
+          "learningObjectiveId": "lo-lean-3"
+        },
+        {
+          "id": "lean-15",
+          "text": "How do development cycle length and customer involvement differ between traditional and lean approaches?",
+          "options": [
+            "Traditional approaches use short cycles with continuous customer involvement while lean approaches use long cycles with customer engagement only at the final launch stage",
+            "Traditional approaches use long cycles with minimal customer involvement until launch while lean approaches use short iterative cycles with continuous customer feedback",
+            "Both approaches use identical cycle lengths and customer involvement patterns, with the only difference being the terminology used to describe the development process",
+            "Traditional approaches involve customers throughout but use automated testing, while lean approaches exclude customers but rely on founder intuition and market experience"
+          ],
+          "correctIndex": 1,
+          "explanation": "Traditional development uses long cycles—often months or years—to build complete products before customer engagement at launch. Lean development uses short iterative cycles, engaging customers continuously throughout to validate assumptions and guide each iteration. This fundamental difference in cycle length and customer involvement timing explains why lean approaches reduce risk: they catch problems early when changes are still inexpensive.",
+          "learningObjectiveId": "lo-lean-1"
+        }
+      ]
+    },
+    {
+      "id": "market-research",
+      "title": "Market Research",
+      "reference": "Attest Article",
+      "learningObjectives": [
+        {
+          "id": "lo-market-1",
+          "description": "Distinguish primary and secondary research methods"
+        },
+        {
+          "id": "lo-market-2",
+          "description": "Design effective research with clear objectives and hypotheses"
+        },
+        {
+          "id": "lo-market-3",
+          "description": "Identify and avoid research bias"
+        },
+        {
+          "id": "lo-market-4",
+          "description": "Analyze competitive landscape"
+        }
+      ],
+      "questions": [
+        {
+          "id": "mkt-1",
+          "text": "How does market research reduce startup failure risk?",
+          "options": [
+            "Market research guarantees success by eliminating all uncertainty from business planning processes",
+            "Market research replaces the need for product development by defining exactly what customers will buy",
+            "Market research validates assumptions about customers and demand before committing significant resources",
+            "Market research provides legal protection against competitors by documenting intellectual property claims"
+          ],
+          "correctIndex": 2,
+          "explanation": "Market research reduces failure risk by validating (or invalidating) assumptions about target customers, their problems, and market demand before entrepreneurs commit major resources to product development. This early validation prevents investing time and money building offerings for markets that don't exist or solving problems customers don't actually have.",
+          "learningObjectiveId": "lo-market-2"
+        },
+        {
+          "id": "mkt-2",
+          "text": "A founder describes their target customer in great detail but has never spoken with anyone matching that description. What does this suggest?",
+          "options": [
+            "The customer understanding likely relies on assumptions rather than validated research and should be tested with actual target customers before major investment",
+            "The mental model may reflect accurate market insights but requires verification through direct engagement with potential customers to confirm assumptions",
+            "The detailed profile demonstrates strong market intuition that would benefit from supplementary research to validate the most critical customer assumptions",
+            "The customer description shows thoughtful analysis that should be pressure-tested through interviews with real people matching the target profile"
+          ],
+          "correctIndex": 0,
+          "explanation": "Describing target customers in detail without having spoken with actual people matching that profile is a warning sign of assumption-based planning rather than validated market understanding. Founders' mental models, however detailed, must be tested with real potential customers to ensure the business is solving actual problems for people who will actually pay.",
+          "learningObjectiveId": "lo-market-3"
+        },
+        {
+          "id": "mkt-3",
+          "text": "What distinguishes primary research from secondary research?",
+          "options": [
+            "Primary research uses only quantitative methods",
+            "Primary research costs less than secondary research",
+            "Primary research relies on existing published data",
+            "Primary research collects original data from target audiences"
+          ],
+          "correctIndex": 3,
+          "explanation": "Primary research involves collecting original data directly from target audience members through methods like surveys, interviews, or focus groups. Secondary research analyzes existing data from external sources that others have collected. The key distinction is whether you're creating new data (primary) or analyzing existing data (secondary).",
+          "learningObjectiveId": "lo-market-1"
+        },
+        {
+          "id": "mkt-4",
+          "text": "How do cost and time requirements typically differ between primary and secondary research?",
+          "options": [
+            "Primary research requires more time and money since you're collecting original data from target customers",
+            "Primary research costs less and moves faster because existing data doesn't need to be collected again",
+            "Both research types require identical time and financial investment regardless of the specific methods used",
+            "Secondary research always costs more because you must pay licensing fees to access all external databases"
+          ],
+          "correctIndex": 0,
+          "explanation": "Primary research typically requires more time and money because you're collecting original data—designing studies, recruiting participants, conducting interviews or surveys, and analyzing results. Secondary research leverages existing data, making it generally faster and less expensive, though the data may not perfectly match your specific needs.",
+          "learningObjectiveId": "lo-market-1"
+        },
+        {
+          "id": "mkt-5",
+          "text": "A startup needs to understand whether their specific target customers would pay $50/month for their proposed solution. Which research approach is most appropriate?",
+          "options": [
+            "Secondary research analyzing industry reports about general pricing trends in adjacent market categories",
+            "Either approach works equally well since all market research provides equivalent value for pricing decisions",
+            "Primary research directly asking target customers about their willingness to pay for this specific solution",
+            "No research needed because pricing should be determined by calculating costs and adding standard markup"
+          ],
+          "correctIndex": 2,
+          "explanation": "Questions about specific customer willingness to pay for a particular solution require primary research—directly engaging target customers. Secondary research might provide general industry context, but only primary research can validate whether your specific target customers will pay your proposed price for your specific offering. This is precisely the kind of assumption that must be tested directly.",
+          "learningObjectiveId": "lo-market-1"
+        },
+        {
+          "id": "mkt-6",
+          "text": "Why is defining research objectives the first step in market research?",
+          "options": [
+            "Objectives guide what questions to ask and data to collect",
+            "Objectives impress investors more than other research elements",
+            "Objectives eliminate the need for actual customer interaction",
+            "Objectives are legally required before conducting any research"
+          ],
+          "correctIndex": 0,
+          "explanation": "Defining research objectives first provides direction for the entire research process—determining what questions to ask, which methods to use, and what data to collect. Without clear objectives, research becomes unfocused and may gather interesting but ultimately unusable information. Objectives ensure research produces actionable insights that inform specific business decisions.",
+          "learningObjectiveId": "lo-market-2"
+        },
+        {
+          "id": "mkt-7",
+          "text": "How do research objectives and hypotheses shape later stages of the market research process?",
+          "options": [
+            "Objectives and hypotheses establish the preliminary framework that guides initial planning but become less relevant once data collection activities begin",
+            "Objectives and hypotheses create documentation requirements that provide structure and ensure systematic approaches throughout the research lifecycle",
+            "Objectives and hypotheses primarily serve stakeholder communication purposes, helping teams explain their research approach to investors and leadership",
+            "Objectives and hypotheses determine which research methods to use and what specific data to collect, ensuring research produces answers to actual questions"
+          ],
+          "correctIndex": 3,
+          "explanation": "Research objectives and hypotheses directly shape methodology and data collection decisions. If your objective is understanding purchase intent, you'll use different methods than if you're mapping the customer journey. Well-defined objectives and hypotheses ensure you choose appropriate research methods and collect data that actually answers your questions rather than gathering random information.",
+          "learningObjectiveId": "lo-market-2"
+        },
+        {
+          "id": "mkt-8",
+          "text": "What role do hypotheses play in structuring market research?",
+          "options": [
+            "Hypotheses eliminate the need for research by providing definitive answers to business questions upfront",
+            "Hypotheses frame testable predictions that guide what to investigate and measure during research activities",
+            "Hypotheses are formal requirements imposed by investors before they'll fund any market research initiatives",
+            "Hypotheses predetermine research outcomes so entrepreneurs can avoid discovering inconvenient marketplace truths"
+          ],
+          "correctIndex": 1,
+          "explanation": "Hypotheses are educated assumptions framed as testable predictions that guide research efforts. They provide structure by articulating what you believe to be true about customers, problems, or solutions, which can then be systematically validated or invalidated. Good hypotheses focus research on the most critical assumptions rather than gathering data without clear purpose.",
+          "learningObjectiveId": "lo-market-2"
+        },
+        {
+          "id": "mkt-9",
+          "text": "What distinguishes market research bias from objective inquiry?",
+          "options": [
+            "Biased research uses quantitative methods while objective research relies exclusively on qualitative approaches",
+            "Biased research involves paying participants while objective research uses only volunteer respondents throughout",
+            "Biased research seeks data confirming existing beliefs while objective research pursues truth regardless of preferences",
+            "Biased research interviews fewer than 100 people while objective research requires statistically significant sample sizes"
+          ],
+          "correctIndex": 2,
+          "explanation": "Market research bias occurs when researchers seek data that confirms pre-existing beliefs rather than pursuing objective truth. This confirmation bias compromises research validity by skewing question design, sample selection, or interpretation toward desired conclusions. Objective inquiry remains open to findings that contradict initial assumptions, prioritizing learning over validation.",
+          "learningObjectiveId": "lo-market-3"
+        },
+        {
+          "id": "mkt-10",
+          "text": "What's the difference between using hypotheses appropriately and falling into confirmation bias?",
+          "options": [
+            "Appropriate hypothesis use means formulating predictions based on research literature while confirmation bias involves creating hypotheses from personal experience only",
+            "Appropriate hypothesis use frames testable predictions then objectively evaluates them while confirmation bias involves designing research to validate predetermined conclusions",
+            "Appropriate hypothesis use requires multiple competing hypotheses tested simultaneously while confirmation bias involves testing single hypotheses in isolation from alternatives",
+            "Appropriate hypothesis use emphasizes quantitative measurement and statistical significance while confirmation bias relies primarily on qualitative observations and anecdotes"
+          ],
+          "correctIndex": 1,
+          "explanation": "Appropriate hypothesis use means framing testable predictions then objectively evaluating whether data supports or refutes them—remaining open to either outcome. Confirmation bias occurs when research is designed to validate predetermined conclusions rather than genuinely test hypotheses. The distinction lies in willingness to accept findings that contradict initial beliefs.",
+          "learningObjectiveId": "lo-market-3"
+        },
+        {
+          "id": "mkt-11",
+          "text": "What distinguishes direct competitors from indirect competitors?",
+          "options": [
+            "Direct competitors offer similar products to the same target market",
+            "Direct competitors are always larger established companies",
+            "Direct competitors operate in the same geographic region",
+            "Direct competitors use identical technology and platforms"
+          ],
+          "correctIndex": 0,
+          "explanation": "Direct competitors offer similar products or services to the same target market—they're trying to serve the same customers with comparable solutions. Indirect competitors might satisfy the same customer need through different means or could potentially enter your market. Understanding both types is essential for comprehensive competitive intelligence.",
+          "learningObjectiveId": "lo-market-4"
+        },
+        {
+          "id": "mkt-12",
+          "text": "A meal kit delivery startup identifies meal delivery apps as indirect competitors. How might these apps become direct competitors?",
+          "options": [
+            "The apps could never become direct competitors because they use completely different business models permanently",
+            "The apps could add meal kit options to their platform, directly competing for the same target customers and needs",
+            "The apps automatically become direct competitors once the startup launches regardless of their actual offerings",
+            "The apps remain indirect competitors indefinitely since competitive categories are fixed and unchangeable over time"
+          ],
+          "correctIndex": 1,
+          "explanation": "Indirect competitors can become direct competitors by pivoting their offerings. Meal delivery apps currently satisfy meal needs differently, but could add meal kit options to their existing platforms. This market entry would make them direct competitors serving the same customers with similar products. Comprehensive competitive analysis anticipates such potential pivots.",
+          "learningObjectiveId": "lo-market-4"
+        },
+        {
+          "id": "mkt-13",
+          "text": "What is zero-party data in market research?",
+          "options": [
+            "Data automatically collected without customer knowledge",
+            "Data purchased from third-party research providers",
+            "Proprietary data gathered directly from target consumers",
+            "Data available for free through public online sources"
+          ],
+          "correctIndex": 2,
+          "explanation": "Zero-party data is proprietary information gathered directly from your target consumers through your own research efforts—surveys you conduct, interviews you perform, or focus groups you run. Unlike secondary data from external sources, zero-party data is original research specific to your questions and owned exclusively by you.",
+          "learningObjectiveId": "lo-market-1"
+        },
+        {
+          "id": "mkt-14",
+          "text": "What makes research data \"actionable\" in the context of market research?",
+          "options": [
+            "The data comes from large sample sizes exceeding 1,000 participants across multiple demographic segments",
+            "The data costs significant money to collect, demonstrating commitment to serious professional research",
+            "The data is presented in colorful charts and graphs that look impressive in investor presentations",
+            "The data directly informs specific business decisions and strategy rather than just being interesting"
+          ],
+          "correctIndex": 3,
+          "explanation": "Actionable data provides findings that can directly inform business decisions and strategy. It answers specific questions that guide concrete actions—like whether to pursue a market segment, what features to prioritize, or how to price an offering. Data that's merely interesting but doesn't inform decisions isn't actionable, regardless of how impressive it appears.",
+          "learningObjectiveId": "lo-market-2"
+        },
+        {
+          "id": "mkt-15",
+          "text": "A startup uses a competitor's market research report to understand customer needs. What risk does this create?",
+          "options": [
+            "Citation bias may compromise validity since the competitor's data was collected for their purposes and might not match your specific needs or address your particular customer questions",
+            "No risk exists because all market research data is equally valid regardless of who collected it, why it was gathered, or what specific questions were being investigated originally",
+            "The primary risk is legal liability for intellectual property theft, which could result in lawsuits regardless of whether the research findings are accurate or relevant",
+            "Using competitor data guarantees success because competitors have already validated what works, eliminating uncertainty and the need for conducting original research"
+          ],
+          "correctIndex": 0,
+          "explanation": "Citation bias occurs when using secondary data collected for different purposes than your current needs. A competitor's research was designed to answer their questions about their customers and offerings—it may not address your specific questions or match your target segment. This mismatch can lead to flawed conclusions if you assume their research applies directly to your situation.",
+          "learningObjectiveId": "lo-market-3"
+        }
+      ]
+    },
+    {
+      "id": "teamwork",
+      "title": "Team Collaboration",
+      "reference": "Shi, T. (2022) \"The seven Cs of successful team collaboration\" + Mills, K. (2023) \"How do you build a successful team?\"",
+      "learningObjectives": [
+        {
+          "id": "lo-team-1",
+          "description": "Apply the Seven Cs framework for team collaboration"
+        },
+        {
+          "id": "lo-team-2",
+          "description": "Distinguish team training from team building interventions"
+        },
+        {
+          "id": "lo-team-3",
+          "description": "Understand organizational culture's impact on teamwork"
+        },
+        {
+          "id": "lo-team-4",
+          "description": "Address remote team collaboration challenges"
+        }
+      ],
+      "questions": [
+        {
+          "id": "team-1",
+          "text": "Which dimension of the Seven Cs framework addresses team members' technical skills and domain expertise?",
+          "options": [
+            "Coordination focuses on task sequencing",
+            "Cooperation emphasizes willingness to help",
+            "Capability refers to required competencies",
+            "Cognition involves shared understanding"
+          ],
+          "correctIndex": 2,
+          "explanation": "Capability is the dimension of the Seven Cs that addresses whether team members possess the necessary technical skills, knowledge, and expertise to perform their roles effectively. This dimension focuses on individual and collective competencies rather than behavioral aspects like coordination or cooperation.",
+          "learningObjectiveId": "lo-team-1"
+        },
+        {
+          "id": "team-2",
+          "text": "What's the key difference between coordination and cooperation in the Seven Cs framework?",
+          "options": [
+            "Coordination involves managing task dependencies while cooperation reflects team members' mutual support",
+            "Coordination addresses how work flows between tasks while cooperation concerns willingness to collaborate",
+            "Coordination means dividing work equally while cooperation involves completing tasks independently",
+            "Coordination requires formal training while cooperation develops naturally through team building"
+          ],
+          "correctIndex": 1,
+          "explanation": "Coordination focuses on the sequencing and timing of interdependent tasks—how work flows between team members. Cooperation, in contrast, addresses team members' attitudes and willingness to help one another. Both are essential but represent different dimensions of team effectiveness.",
+          "learningObjectiveId": "lo-team-1"
+        },
+        {
+          "id": "team-3",
+          "text": "How does cognition differ from communication in the Seven Cs framework?",
+          "options": [
+            "Communication involves sending messages effectively",
+            "Cognition requires technological tools and systems",
+            "Communication focuses on individual decision-making",
+            "Cognition emphasizes shared mental models and goals"
+          ],
+          "correctIndex": 3,
+          "explanation": "Cognition in the Seven Cs refers to shared understanding—team members having common comprehension of tasks, goals, and each other's expertise. Communication is about information exchange, while cognition is about achieving shared mental models that allow teams to anticipate needs and coordinate effectively.",
+          "learningObjectiveId": "lo-team-1"
+        },
+        {
+          "id": "team-4",
+          "text": "What's the primary difference between the outcomes of team training versus team building interventions?",
+          "options": [
+            "Team training develops specific competencies like communication protocols or decision-making skills, while team building strengthens interpersonal relationships and trust among members",
+            "Team training creates stronger friendships and personal connections, while team building teaches members how to complete technical tasks and follow established procedures",
+            "Team training requires external facilitators and structured exercises, while team building happens informally through daily interactions and shared experiences over time",
+            "Team training focuses on measuring performance metrics and productivity gains, while team building emphasizes emotional intelligence and conflict resolution techniques"
+          ],
+          "correctIndex": 0,
+          "explanation": "Team training interventions aim to develop specific competencies—teaching teams skills they need to perform effectively, such as communication protocols or shared decision-making approaches. Team building, by contrast, focuses on developing relationships, trust, and cohesion among team members. Both serve important but distinct purposes in team development.",
+          "learningObjectiveId": "lo-team-2"
+        },
+        {
+          "id": "team-5",
+          "text": "A cross-functional product team has strong relationships and trust but keeps missing deadlines because members don't understand how their work connects. What intervention does this team need?",
+          "options": [
+            "Additional team building activities to improve their already strong interpersonal connections",
+            "Leadership replacement since the current structure clearly isn't working for this team",
+            "Team training focused on coordination, role clarity, and understanding task interdependencies",
+            "Individual performance coaching to address each member's personal productivity and time management"
+          ],
+          "correctIndex": 2,
+          "explanation": "This scenario describes a competency gap, not a relationship problem. The team has trust (good relationships) but lacks understanding of how their work fits together—a coordination and cognition issue. Team training that develops shared understanding of roles, task dependencies, and workflows would address the root cause more effectively than additional relationship-building activities.",
+          "learningObjectiveId": "lo-team-2"
+        },
+        {
+          "id": "team-6",
+          "text": "What is the main purpose of the pre-brief phase in the pre-brief/perform/debrief cycle?",
+          "options": [
+            "Pre-briefing evaluates what went wrong in previous tasks to avoid repeating mistakes",
+            "Pre-briefing assigns blame for past failures and establishes accountability measures",
+            "Pre-briefing celebrates team successes and recognizes individual contributions to morale",
+            "Pre-briefing aligns team members on goals, roles, and expectations before task execution"
+          ],
+          "correctIndex": 3,
+          "explanation": "Pre-briefing prepares teams for upcoming work by ensuring everyone understands the objectives, their specific roles, and what's expected. This alignment phase sets teams up for coordinated performance by establishing shared understanding before the work begins, rather than looking backward at past performance.",
+          "learningObjectiveId": "lo-team-1"
+        },
+        {
+          "id": "team-7",
+          "text": "What distinguishes the debrief phase from the pre-brief in team performance cycles?",
+          "options": [
+            "Debrief focuses on analyzing what happened and extracting lessons to improve future performance",
+            "Debrief involves scheduling the next meeting and assigning new tasks to team members",
+            "Debrief consists of celebrating successes without examining any mistakes or problems",
+            "Debrief requires formal written reports while pre-brief relies on informal conversations"
+          ],
+          "correctIndex": 0,
+          "explanation": "Debriefing is the learning phase where teams reflect on what happened during task performance—what worked well, what didn't, and why. This analysis extracts lessons that improve future performance. Unlike pre-briefing which prepares for upcoming work, debriefing looks backward to learn from experience and adapt team processes.",
+          "learningObjectiveId": "lo-team-1"
+        },
+        {
+          "id": "team-8",
+          "text": "What does \"closed-loop communication\" mean in team contexts?",
+          "options": [
+            "Communication that excludes certain team members deliberately",
+            "Messages that return to sender confirming receipt and understanding",
+            "Conversations that happen only in formal meetings",
+            "Information shared exclusively through written channels"
+          ],
+          "correctIndex": 1,
+          "explanation": "Closed-loop communication is a protocol where the receiver acknowledges and confirms understanding of a message, closing the communication loop. For example, in a medical team, a nurse might repeat back a medication order to confirm accuracy. This practice prevents misunderstandings and ensures critical information is received correctly.",
+          "learningObjectiveId": "lo-team-1"
+        },
+        {
+          "id": "team-9",
+          "text": "A healthcare team has been trained in closed-loop communication, but during actual procedures, team members often skip the confirmation step. What does this suggest?",
+          "options": [
+            "The training was ineffective because team members didn't actually learn the communication protocol",
+            "Team members are too busy during procedures to use trained communication techniques",
+            "The organizational culture doesn't reinforce the trained behavior when time pressure increases",
+            "Closed-loop communication works better in training simulations than in real-world situations"
+          ],
+          "correctIndex": 2,
+          "explanation": "This pattern suggests the organizational culture or situational pressures override trained behaviors. When teams revert to old habits under pressure, it indicates that the work environment doesn't sufficiently reinforce the trained practices. Effective teamwork requires both training and organizational conditions that support using those skills when it matters most.",
+          "learningObjectiveId": "lo-team-3"
+        },
+        {
+          "id": "team-10",
+          "text": "Your engineering team needs a new data scientist. You have two finalists: Candidate A has exceptional technical skills but dismisses others' ideas and prefers working alone. Candidate B has solid skills and actively seeks input from colleagues with different expertise. Which should you choose and why?",
+          "options": [
+            "Choose Candidate A because individual technical brilliance will elevate the entire team's capabilities and compensate for any interpersonal challenges",
+            "Choose Candidate B because collaborative orientation combined with solid skills contributes more to team effectiveness than isolated brilliance",
+            "Choose Candidate A initially but plan to provide interpersonal coaching later since technical skills are harder to develop than teamwork",
+            "Choose based on which candidate has more years of experience rather than focusing on either technical skills or collaborative style"
+          ],
+          "correctIndex": 1,
+          "explanation": "While individual capability matters, team composition requires balancing skills with collaborative mindset. A collective-oriented member with solid skills often contributes more to team effectiveness than a brilliant but egocentric member who hoards knowledge and dismisses others. The collaborative approach enables team learning, knowledge sharing, and collective problem-solving that amplifies everyone's contributions.",
+          "learningObjectiveId": "lo-team-2"
+        },
+        {
+          "id": "team-11",
+          "text": "How does organizational culture affect trained teamwork behaviors?",
+          "options": [
+            "Culture determines which training programs get funded",
+            "Culture has no impact once training is complete",
+            "Culture either reinforces or contradicts what was trained",
+            "Culture only matters for executive-level collaboration"
+          ],
+          "correctIndex": 2,
+          "explanation": "Organizational culture plays a critical role in sustaining or undermining teamwork behaviors learned in training. If the culture values and rewards collaboration, trained behaviors persist. If the culture rewards individual achievement over teamwork, trained behaviors fade as members revert to what the organization actually reinforces through its actions and incentives.",
+          "learningObjectiveId": "lo-team-3"
+        },
+        {
+          "id": "team-12",
+          "text": "A company invested heavily in team training, but six months later, employees have reverted to working independently. What likely explains this pattern?",
+          "options": [
+            "The organizational incentive system continues rewarding individual performance rather than collaborative contributions",
+            "The training content was too advanced and employees never truly understood the teamwork concepts presented",
+            "Team members lack the basic intelligence required to maintain collaborative behaviors without constant reminders",
+            "The training occurred too long ago and all learned behaviors naturally decay after three to four months"
+          ],
+          "correctIndex": 0,
+          "explanation": "Training effects fade when organizational conditions don't support the trained behaviors. If the incentive system, performance reviews, and promotions continue rewarding individual achievement rather than collaboration, employees rationally adapt by reverting to individually-focused work. Sustainable teamwork requires alignment between training and organizational systems.",
+          "learningObjectiveId": "lo-team-3"
+        },
+        {
+          "id": "team-13",
+          "text": "What specific challenge does physical distance create for building trust in remote teams?",
+          "options": [
+            "Remote workers deliberately hide information from teammates because geographic separation makes them naturally suspicious and competitive rather than collaborative",
+            "Distance eliminates opportunities for informal interactions and spontaneous conversations that help team members learn about each other beyond formal work roles",
+            "Video conferencing technology creates too many communication options, overwhelming team members with choices and preventing them from establishing preferred channels",
+            "Remote collaboration requires higher technical skills than co-located work, and teams struggle when members lack advanced proficiency with digital communication tools"
+          ],
+          "correctIndex": 1,
+          "explanation": "Physical distance reduces informal interactions—casual conversations, coffee breaks, spontaneous hallway chats—that help team members develop personal connections and understand each other as whole people. These informal moments build trust by revealing shared interests, values, and personalities beyond work roles. Remote teams must intentionally create opportunities for such connection-building.",
+          "learningObjectiveId": "lo-team-4"
+        },
+        {
+          "id": "team-14",
+          "text": "How do connection-building strategies differ between remote and co-located teams?",
+          "options": [
+            "Remote teams rely solely on productivity metrics while co-located teams use personal relationships",
+            "Remote teams must intentionally schedule social interaction while co-located teams benefit from natural proximity",
+            "Remote teams require daily video calls for every conversation while co-located teams avoid technology entirely",
+            "Remote teams eliminate all informal communication while co-located teams discourage any structured meetings"
+          ],
+          "correctIndex": 1,
+          "explanation": "Remote teams must be intentional about creating opportunities for social connection and informal interaction that happen naturally in co-located settings. This might include scheduled virtual coffee chats, dedicated time for non-work conversation, or structured team-building activities. Co-located teams benefit from spontaneous proximity, while distributed teams need deliberate strategies to achieve similar connection.",
+          "learningObjectiveId": "lo-team-4"
+        },
+        {
+          "id": "team-15",
+          "text": "What does psychological safety mean in team contexts?",
+          "options": [
+            "Team members can speak up without fearing negative consequences",
+            "Physical workspace meets all safety regulations and codes",
+            "Team avoids all conflict and disagreement completely",
+            "Members receive guaranteed employment and job security"
+          ],
+          "correctIndex": 0,
+          "explanation": "Psychological safety refers to team members feeling they have permission to speak up, share concerns, ask questions, and engage in difficult conversations without fear of embarrassment, punishment, or negative repercussions. It's the \"license\" to contribute honestly, which is essential for effective team learning and problem-solving.",
+          "learningObjectiveId": "lo-team-3"
+        }
+      ]
+    }
+  ]
+};
+
+    // Styles
+    const styles = {
+      container: {
+        maxWidth: '900px',
+        margin: '0 auto',
+        padding: '20px',
+        minHeight: '100vh',
+      },
+      card: {
+        background: 'white',
+        borderRadius: '16px',
+        padding: '32px',
+        boxShadow: '0 10px 40px rgba(0,0,0,0.15)',
+        marginBottom: '20px',
+      },
+      header: {
+        textAlign: 'center',
+        marginBottom: '32px',
+      },
+      title: {
+        fontSize: '28px',
+        fontWeight: '700',
+        color: '#1a1a2e',
+        marginBottom: '8px',
+      },
+      subtitle: {
+        fontSize: '16px',
+        color: '#666',
+      },
+      nav: {
+        display: 'flex',
+        gap: '8px',
+        marginBottom: '24px',
+        flexWrap: 'wrap',
+      },
+      navButton: (active) => ({
+        padding: '10px 20px',
+        border: 'none',
+        borderRadius: '8px',
+        cursor: 'pointer',
+        fontWeight: '500',
+        fontSize: '14px',
+        transition: 'all 0.2s',
+        background: active ? '#667eea' : '#f0f0f0',
+        color: active ? 'white' : '#333',
+      }),
+      selectGroup: {
+        marginBottom: '24px',
+      },
+      label: {
+        display: 'block',
+        fontWeight: '600',
+        marginBottom: '8px',
+        color: '#333',
+      },
+      select: {
+        width: '100%',
+        padding: '12px 16px',
+        borderRadius: '8px',
+        border: '2px solid #e0e0e0',
+        fontSize: '15px',
+        cursor: 'pointer',
+        outline: 'none',
+        transition: 'border-color 0.2s',
+      },
+      startButton: {
+        width: '100%',
+        padding: '16px',
+        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        color: 'white',
+        border: 'none',
+        borderRadius: '12px',
+        fontSize: '18px',
+        fontWeight: '600',
+        cursor: 'pointer',
+        transition: 'transform 0.2s, box-shadow 0.2s',
+      },
+      questionNumber: {
+        fontSize: '14px',
+        color: '#667eea',
+        fontWeight: '600',
+        marginBottom: '8px',
+      },
+      questionText: {
+        fontSize: '18px',
+        lineHeight: '1.6',
+        color: '#1a1a2e',
+        marginBottom: '24px',
+      },
+      option: (state) => ({
+        display: 'block',
+        width: '100%',
+        padding: '16px 20px',
+        marginBottom: '12px',
+        border: `2px solid ${
+          state === 'correct' ? '#10b981' :
+          state === 'incorrect' ? '#ef4444' :
+          state === 'selected' ? '#667eea' : '#e0e0e0'
+        }`,
+        borderRadius: '12px',
+        background: state === 'correct' ? '#ecfdf5' :
+          state === 'incorrect' ? '#fef2f2' :
+          state === 'selected' ? '#f0f4ff' : 'white',
+        cursor: state ? 'default' : 'pointer',
+        textAlign: 'left',
+        fontSize: '15px',
+        lineHeight: '1.5',
+        transition: 'all 0.2s',
+      }),
+      feedback: (correct) => ({
+        padding: '20px',
+        borderRadius: '12px',
+        marginTop: '20px',
+        background: correct ? '#ecfdf5' : '#fef2f2',
+        border: `1px solid ${correct ? '#10b981' : '#ef4444'}`,
+      }),
+      feedbackTitle: (correct) => ({
+        fontWeight: '700',
+        color: correct ? '#059669' : '#dc2626',
+        marginBottom: '8px',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '8px',
+      }),
+      explanation: {
+        color: '#374151',
+        lineHeight: '1.6',
+      },
+      nextButton: {
+        marginTop: '24px',
+        padding: '14px 32px',
+        background: '#667eea',
+        color: 'white',
+        border: 'none',
+        borderRadius: '10px',
+        fontSize: '16px',
+        fontWeight: '600',
+        cursor: 'pointer',
+      },
+      progressBar: {
+        height: '8px',
+        background: '#e0e0e0',
+        borderRadius: '4px',
+        marginBottom: '24px',
+        overflow: 'hidden',
+      },
+      progressFill: (percent) => ({
+        height: '100%',
+        width: `${percent}%`,
+        background: 'linear-gradient(90deg, #667eea, #764ba2)',
+        borderRadius: '4px',
+        transition: 'width 0.3s ease',
+      }),
+      statsGrid: {
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+        gap: '16px',
+        marginBottom: '24px',
+      },
+      statCard: {
+        background: '#f8f9fa',
+        padding: '20px',
+        borderRadius: '12px',
+        textAlign: 'center',
+      },
+      statValue: {
+        fontSize: '32px',
+        fontWeight: '700',
+        color: '#667eea',
+      },
+      statLabel: {
+        fontSize: '14px',
+        color: '#666',
+        marginTop: '4px',
+      },
+      weakArea: {
+        padding: '12px 16px',
+        background: '#fef3c7',
+        borderRadius: '8px',
+        marginBottom: '8px',
+        fontSize: '14px',
+      },
+      historyItem: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        padding: '12px 16px',
+        background: '#f8f9fa',
+        borderRadius: '8px',
+        marginBottom: '8px',
+      },
+      badge: (percent) => ({
+        padding: '4px 12px',
+        borderRadius: '20px',
+        fontSize: '14px',
+        fontWeight: '600',
+        background: percent >= 80 ? '#dcfce7' : percent >= 60 ? '#fef3c7' : '#fee2e2',
+        color: percent >= 80 ? '#166534' : percent >= 60 ? '#92400e' : '#991b1b',
+      }),
+      tabContent: {
+        marginTop: '20px',
+      },
+      emptyState: {
+        textAlign: 'center',
+        padding: '40px',
+        color: '#666',
+      },
+    };
+
+    // Local Storage helpers
+    const STORAGE_KEY = 'quiz_progress';
+
+    function loadProgress() {
+      try {
+        const data = localStorage.getItem(STORAGE_KEY);
+        return data ? JSON.parse(data) : { sessions: [], questionStats: {} };
+      } catch {
+        return { sessions: [], questionStats: {} };
+      }
+    }
+
+    function saveProgress(progress) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    // Main App Component
+    function App() {
+      const [view, setView] = useState('home'); // home, quiz, results, dashboard
+      const [selectedBank, setSelectedBank] = useState('');
+      const [selectedLO, setSelectedLO] = useState('');
+      const [questions, setQuestions] = useState([]);
+      const [currentIndex, setCurrentIndex] = useState(0);
+      const [selectedAnswer, setSelectedAnswer] = useState(null);
+      const [showFeedback, setShowFeedback] = useState(false);
+      const [sessionResults, setSessionResults] = useState([]);
+      const [progress, setProgress] = useState(loadProgress());
+      const [dashboardTab, setDashboardTab] = useState('overview');
+
+      // Get filtered questions based on selection
+      const getFilteredQuestions = () => {
+        let filtered = [];
+
+        if (selectedBank) {
+          const bank = questionData.banks.find(b => b.id === selectedBank);
+          if (bank) {
+            filtered = [...bank.questions];
+          }
+        } else {
+          questionData.banks.forEach(bank => {
+            filtered = [...filtered, ...bank.questions];
+          });
+        }
+
+        if (selectedLO) {
+          filtered = filtered.filter(q => q.learningObjectiveId === selectedLO);
+        }
+
+        // Shuffle
+        return filtered.sort(() => Math.random() - 0.5);
+      };
+
+      // Get available LOs based on selected bank
+      const availableLOs = useMemo(() => {
+        if (selectedBank) {
+          const bank = questionData.banks.find(b => b.id === selectedBank);
+          return bank ? bank.learningObjectives : [];
+        }
+        const allLOs = [];
+        questionData.banks.forEach(bank => {
+          bank.learningObjectives.forEach(lo => {
+            if (!allLOs.find(l => l.id === lo.id)) {
+              allLOs.push({ ...lo, bankTitle: bank.title });
+            }
+          });
+        });
+        return allLOs;
+      }, [selectedBank]);
+
+      const startQuiz = () => {
+        const filtered = getFilteredQuestions();
+        if (filtered.length === 0) {
+          alert('No questions match your selection. Please choose different filters.');
+          return;
+        }
+        setQuestions(filtered);
+        setCurrentIndex(0);
+        setSelectedAnswer(null);
+        setShowFeedback(false);
+        setSessionResults([]);
+        setView('quiz');
+      };
+
+      const handleAnswer = (index) => {
+        if (showFeedback) return;
+        setSelectedAnswer(index);
+        setShowFeedback(true);
+
+        const question = questions[currentIndex];
+        const isCorrect = index === question.correctIndex;
+
+        setSessionResults([...sessionResults, {
+          questionId: question.id,
+          correct: isCorrect,
+          learningObjectiveId: question.learningObjectiveId,
+        }]);
+      };
+
+      const nextQuestion = () => {
+        if (currentIndex < questions.length - 1) {
+          setCurrentIndex(currentIndex + 1);
+          setSelectedAnswer(null);
+          setShowFeedback(false);
+        } else {
+          finishSession();
+        }
+      };
+
+      const finishSession = () => {
+        const correct = sessionResults.filter(r => r.correct).length;
+        const total = sessionResults.length;
+        const session = {
+          date: new Date().toISOString(),
+          bankId: selectedBank || 'all',
+          loId: selectedLO || 'all',
+          correct,
+          total,
+          percent: Math.round((correct / total) * 100),
+          results: sessionResults,
+        };
+
+        // Update question stats
+        const newStats = { ...progress.questionStats };
+        sessionResults.forEach(r => {
+          if (!newStats[r.questionId]) {
+            newStats[r.questionId] = { attempts: 0, correct: 0 };
+          }
+          newStats[r.questionId].attempts++;
+          if (r.correct) newStats[r.questionId].correct++;
+        });
+
+        const newProgress = {
+          sessions: [...progress.sessions, session],
+          questionStats: newStats,
+        };
+
+        setProgress(newProgress);
+        saveProgress(newProgress);
+        setView('results');
+      };
+
+      const getWeakAreas = () => {
+        const loStats = {};
+
+        progress.sessions.forEach(session => {
+          session.results.forEach(r => {
+            if (!loStats[r.learningObjectiveId]) {
+              loStats[r.learningObjectiveId] = { attempts: 0, correct: 0 };
+            }
+            loStats[r.learningObjectiveId].attempts++;
+            if (r.correct) loStats[r.learningObjectiveId].correct++;
+          });
+        });
+
+        const weakAreas = Object.entries(loStats)
+          .map(([loId, stats]) => ({
+            loId,
+            percent: Math.round((stats.correct / stats.attempts) * 100),
+            attempts: stats.attempts,
+          }))
+          .filter(lo => lo.percent < 70 && lo.attempts >= 3)
+          .sort((a, b) => a.percent - b.percent);
+
+        return weakAreas;
+      };
+
+      const getLODescription = (loId) => {
+        for (const bank of questionData.banks) {
+          const lo = bank.learningObjectives.find(l => l.id === loId);
+          if (lo) return lo.description;
+        }
+        return loId;
+      };
+
+      const getOverallStats = () => {
+        const totalSessions = progress.sessions.length;
+        const totalQuestions = progress.sessions.reduce((sum, s) => sum + s.total, 0);
+        const totalCorrect = progress.sessions.reduce((sum, s) => sum + s.correct, 0);
+        const avgPercent = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+        return { totalSessions, totalQuestions, totalCorrect, avgPercent };
+      };
+
+      // Render Home
+      const renderHome = () => (
+        <div style={styles.container}>
+          <div style={styles.card}>
+            <div style={styles.header}>
+              <h1 style={styles.title}>Practice Quiz</h1>
+              <p style={styles.subtitle}>Select a topic and test your knowledge</p>
+            </div>
+
+            <div style={styles.nav}>
+              <button
+                style={styles.navButton(view === 'home')}
+                onClick={() => setView('home')}
+              >
+                Practice
+              </button>
+              <button
+                style={styles.navButton(view === 'dashboard')}
+                onClick={() => setView('dashboard')}
+              >
+                My Progress
+              </button>
+            </div>
+
+            <div style={styles.selectGroup}>
+              <label style={styles.label}>Topic (Reference)</label>
+              <select
+                style={styles.select}
+                value={selectedBank}
+                onChange={(e) => {
+                  setSelectedBank(e.target.value);
+                  setSelectedLO('');
+                }}
+              >
+                <option value="">All Topics</option>
+                {questionData.banks.map(bank => (
+                  <option key={bank.id} value={bank.id}>
+                    {bank.title} ({bank.reference})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div style={styles.selectGroup}>
+              <label style={styles.label}>Learning Objective</label>
+              <select
+                style={styles.select}
+                value={selectedLO}
+                onChange={(e) => setSelectedLO(e.target.value)}
+              >
+                <option value="">All Learning Objectives</option>
+                {availableLOs.map(lo => (
+                  <option key={lo.id} value={lo.id}>
+                    {lo.description}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <button style={styles.startButton} onClick={startQuiz}>
+              Start Practice Session
+            </button>
+          </div>
+        </div>
+      );
+
+      // Render Quiz
+      const renderQuiz = () => {
+        const question = questions[currentIndex];
+        const progressPercent = ((currentIndex + 1) / questions.length) * 100;
+
+        return (
+          <div style={styles.container}>
+            <div style={styles.card}>
+              <div style={styles.progressBar}>
+                <div style={styles.progressFill(progressPercent)} />
+              </div>
+
+              <p style={styles.questionNumber}>
+                Question {currentIndex + 1} of {questions.length}
+              </p>
+
+              <p style={styles.questionText}>{question.text}</p>
+
+              <div>
+                {question.options.map((option, index) => {
+                  let state = null;
+                  if (showFeedback) {
+                    if (index === question.correctIndex) state = 'correct';
+                    else if (index === selectedAnswer) state = 'incorrect';
+                  } else if (index === selectedAnswer) {
+                    state = 'selected';
+                  }
+
+                  return (
+                    <button
+                      key={index}
+                      style={styles.option(state)}
+                      onClick={() => handleAnswer(index)}
+                      disabled={showFeedback}
+                    >
+                      <strong style={{ marginRight: '8px' }}>
+                        {String.fromCharCode(65 + index)}.
+                      </strong>
+                      {option}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {showFeedback && (
+                <div style={styles.feedback(selectedAnswer === question.correctIndex)}>
+                  <p style={styles.feedbackTitle(selectedAnswer === question.correctIndex)}>
+                    {selectedAnswer === question.correctIndex ? '✓ Correct!' : '✗ Incorrect'}
+                  </p>
+                  <p style={styles.explanation}>{question.explanation}</p>
+                </div>
+              )}
+
+              {showFeedback && (
+                <button style={styles.nextButton} onClick={nextQuestion}>
+                  {currentIndex < questions.length - 1 ? 'Next Question →' : 'See Results'}
+                </button>
+              )}
+            </div>
+          </div>
+        );
+      };
+
+      // Render Results
+      const renderResults = () => {
+        const lastSession = progress.sessions[progress.sessions.length - 1];
+        const weakLOs = {};
+
+        lastSession.results.forEach(r => {
+          if (!r.correct) {
+            if (!weakLOs[r.learningObjectiveId]) {
+              weakLOs[r.learningObjectiveId] = 0;
+            }
+            weakLOs[r.learningObjectiveId]++;
+          }
+        });
+
+        return (
+          <div style={styles.container}>
+            <div style={styles.card}>
+              <div style={styles.header}>
+                <h1 style={styles.title}>Session Complete!</h1>
+              </div>
+
+              <div style={styles.statsGrid}>
+                <div style={styles.statCard}>
+                  <div style={styles.statValue}>{lastSession.correct}</div>
+                  <div style={styles.statLabel}>Correct</div>
+                </div>
+                <div style={styles.statCard}>
+                  <div style={styles.statValue}>{lastSession.total - lastSession.correct}</div>
+                  <div style={styles.statLabel}>Incorrect</div>
+                </div>
+                <div style={styles.statCard}>
+                  <div style={styles.statValue}>{lastSession.percent}%</div>
+                  <div style={styles.statLabel}>Score</div>
+                </div>
+              </div>
+
+              {Object.keys(weakLOs).length > 0 && (
+                <div>
+                  <h3 style={{ marginBottom: '12px', color: '#333' }}>Areas to Review</h3>
+                  {Object.entries(weakLOs).map(([loId, count]) => (
+                    <div key={loId} style={styles.weakArea}>
+                      <strong>{count} missed</strong> — {getLODescription(loId)}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div style={{ display: 'flex', gap: '12px', marginTop: '24px' }}>
+                <button
+                  style={{ ...styles.startButton, flex: 1 }}
+                  onClick={() => {
+                    setView('home');
+                  }}
+                >
+                  Practice Again
+                </button>
+                <button
+                  style={{ ...styles.startButton, flex: 1, background: '#4b5563' }}
+                  onClick={() => setView('dashboard')}
+                >
+                  View Progress
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      // Render Dashboard
+      const renderDashboard = () => {
+        const stats = getOverallStats();
+        const weakAreas = getWeakAreas();
+        const recentSessions = [...progress.sessions].reverse().slice(0, 10);
+
+        return (
+          <div style={styles.container}>
+            <div style={styles.card}>
+              <div style={styles.header}>
+                <h1 style={styles.title}>My Progress</h1>
+              </div>
+
+              <div style={styles.nav}>
+                <button
+                  style={styles.navButton(false)}
+                  onClick={() => setView('home')}
+                >
+                  Practice
+                </button>
+                <button
+                  style={styles.navButton(true)}
+                  onClick={() => setView('dashboard')}
+                >
+                  My Progress
+                </button>
+              </div>
+
+              <div style={styles.nav}>
+                <button
+                  style={styles.navButton(dashboardTab === 'overview')}
+                  onClick={() => setDashboardTab('overview')}
+                >
+                  Overview
+                </button>
+                <button
+                  style={styles.navButton(dashboardTab === 'history')}
+                  onClick={() => setDashboardTab('history')}
+                >
+                  Session History
+                </button>
+                <button
+                  style={styles.navButton(dashboardTab === 'weak')}
+                  onClick={() => setDashboardTab('weak')}
+                >
+                  Areas to Improve
+                </button>
+              </div>
+
+              <div style={styles.tabContent}>
+                {dashboardTab === 'overview' && (
+                  <div>
+                    {stats.totalSessions === 0 ? (
+                      <div style={styles.emptyState}>
+                        <p>No practice sessions yet.</p>
+                        <p>Start practicing to track your progress!</p>
+                      </div>
+                    ) : (
+                      <div style={styles.statsGrid}>
+                        <div style={styles.statCard}>
+                          <div style={styles.statValue}>{stats.totalSessions}</div>
+                          <div style={styles.statLabel}>Sessions</div>
+                        </div>
+                        <div style={styles.statCard}>
+                          <div style={styles.statValue}>{stats.totalQuestions}</div>
+                          <div style={styles.statLabel}>Questions</div>
+                        </div>
+                        <div style={styles.statCard}>
+                          <div style={styles.statValue}>{stats.avgPercent}%</div>
+                          <div style={styles.statLabel}>Average Score</div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {dashboardTab === 'history' && (
+                  <div>
+                    {recentSessions.length === 0 ? (
+                      <div style={styles.emptyState}>No sessions yet.</div>
+                    ) : (
+                      recentSessions.map((session, i) => {
+                        const bankName = session.bankId === 'all'
+                          ? 'All Topics'
+                          : questionData.banks.find(b => b.id === session.bankId)?.title || session.bankId;
+
+                        return (
+                          <div key={i} style={styles.historyItem}>
+                            <div>
+                              <div style={{ fontWeight: '600' }}>{bankName}</div>
+                              <div style={{ fontSize: '13px', color: '#666' }}>
+                                {new Date(session.date).toLocaleDateString()} • {session.total} questions
+                              </div>
+                            </div>
+                            <span style={styles.badge(session.percent)}>
+                              {session.percent}%
+                            </span>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
+                )}
+
+                {dashboardTab === 'weak' && (
+                  <div>
+                    {weakAreas.length === 0 ? (
+                      <div style={styles.emptyState}>
+                        {stats.totalSessions === 0
+                          ? 'Complete some practice sessions to identify areas to improve.'
+                          : 'Great job! No weak areas identified yet. Keep practicing!'}
+                      </div>
+                    ) : (
+                      <>
+                        <p style={{ marginBottom: '16px', color: '#666' }}>
+                          These learning objectives have less than 70% accuracy (minimum 3 attempts):
+                        </p>
+                        {weakAreas.map((area, i) => (
+                          <div key={i} style={styles.weakArea}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                              <span>{getLODescription(area.loId)}</span>
+                              <span style={styles.badge(area.percent)}>{area.percent}%</span>
+                            </div>
+                          </div>
+                        ))}
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <button
+                style={{ ...styles.startButton, marginTop: '24px' }}
+                onClick={() => setView('home')}
+              >
+                Start New Practice Session
+              </button>
+            </div>
+          </div>
+        );
+      };
+
+      // Main render
+      switch (view) {
+        case 'quiz':
+          return renderQuiz();
+        case 'results':
+          return renderResults();
+        case 'dashboard':
+          return renderDashboard();
+        default:
+          return renderHome();
+      }
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
